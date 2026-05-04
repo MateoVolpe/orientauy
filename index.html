@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrientaUy — Encontrá tu carrera en Uruguay</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========================================
+       HEADER
+  ======================================== -->
+  <header>
+    <a href="#" class="logo-container">
+      <img src="logo.png" alt="OrientaUy Logo" class="logo-img" onerror="this.style.display='none'">
+      <div class="logo-text">Orienta<span class="logo-uy">Uy</span></div>
+    </a>
+    <nav>
+      <a href="index.html" style="color: var(--primary); font-weight: 600;">Inicio</a>
+      <a href="test.html">Test Vocacional</a>
+    </nav>
+  </header>
+
+  <!-- ========================================
+       HERO
+  ======================================== -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="sun-icon">☀️</span> Diseñado para estudiantes uruguayos
+    </div>
+    <h1>El futuro que buscás empieza <em>acá</em></h1>
+    <p>Buscá, filtrá y compará todas las carreras universitarias y técnicas, públicas y privadas de todo el Uruguay en un solo lugar.</p>
+    
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="stat-carreras">...</div>
+        <div class="stat-label">Opciones de estudio</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-unis">...</div>
+        <div class="stat-label">Instituciones</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">19</div>
+        <div class="stat-label">Departamentos</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       CONTENEDOR PRINCIPAL
+  ======================================== -->
+  <main class="container">
+    
+    <div class="search-wrapper">
+      
+      <!-- Búsqueda Libre -->
+      <div class="search-input-group">
+        <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="search-input" placeholder="Buscar por carrera, institución o área... ej. 'Ingeniería', 'UdelaR'">
+      </div>
+
+      <!-- Mensaje de selección múltiple -->
+      <p class="filtros-hint">💡 Podés seleccionar más de una opción en cada categoría.</p>
+
+      <!-- Grid de Filtros Avanzados -->
+      <div class="filtros-grid">
+        
+        <!-- Filtro: Área -->
+        <div class="filtro-grupo">
+          <label>Área de estudio</label>
+          <div class="chips">
+            <button class="chip" data-tipo="area" data-valor="Tecnología">Tecnología</button>
+            <button class="chip" data-tipo="area" data-valor="Salud">Salud</button>
+            <button class="chip" data-tipo="area" data-valor="Arte y diseño">Arte y diseño</button>
+            <button class="chip" data-tipo="area" data-valor="Negocios">Negocios</button>
+            <button class="chip" data-tipo="area" data-valor="Educación">Educación</button>
+            <button class="chip" data-tipo="area" data-valor="Ciencias">Ciencias</button>
+            <button class="chip" data-tipo="area" data-valor="Agro">Agro</button>
+            <button class="chip" data-tipo="area" data-valor="Derecho">Derecho</button>
+            <button class="chip" data-tipo="area" data-valor="Comunicación">Comunicación</button>
+          </div>
+        </div>
+
+        <!-- Filtro: Departamento -->
+        <div class="filtro-grupo">
+          <label>¿Dónde querés estudiar?</label>
+          <select id="filtro-depto" class="select-custom">
+            <option value="">Todo el país</option>
+            <option value="Montevideo">Montevideo</option>
+            <option value="Artigas">Artigas</option>
+            <option value="Canelones">Canelones</option>
+            <option value="Cerro Largo">Cerro Largo</option>
+            <option value="Colonia">Colonia</option>
+            <option value="Durazno">Durazno</option>
+            <option value="Flores">Flores</option>
+            <option value="Florida">Florida</option>
+            <option value="Lavalleja">Lavalleja</option>
+            <option value="Maldonado">Maldonado</option>
+            <option value="Paysandú">Paysandú</option>
+            <option value="Río Negro">Río Negro</option>
+            <option value="Rivera">Rivera</option>
+            <option value="Rocha">Rocha</option>
+            <option value="Salto">Salto</option>
+            <option value="San José">San José</option>
+            <option value="Soriano">Soriano</option>
+            <option value="Tacuarembó">Tacuarembó</option>
+            <option value="Treinta y Tres">Treinta y Tres</option>
+          </select>
+        </div>
+
+        <!-- Filtro: Modalidad (NUEVO) -->
+        <div class="filtro-grupo">
+          <label>Modalidad</label>
+          <div class="chips">
+            <button class="chip" data-tipo="modalidad" data-valor="Presencial">Presencial</button>
+            <button class="chip" data-tipo="modalidad" data-valor="Virtual">Virtual / Online</button>
+            <button class="chip" data-tipo="modalidad" data-valor="Híbrido">Híbrido (Mixto)</button>
+          </div>
+        </div>
+
+        <!-- Filtro: Costo -->
+        <div class="filtro-grupo">
+          <label>Tipo de Institución</label>
+          <div class="chips">
+            <button class="chip" data-tipo="costo" data-valor="Gratis">Pública (Gratis)</button>
+            <button class="chip" data-tipo="costo" data-valor="Pago">Privada (Pago)</button>
+          </div>
+        </div>
+
+        <!-- Filtro: Duración -->
+        <div class="filtro-grupo">
+          <label>Duración estimada</label>
+          <div class="chips">
+            <button class="chip" data-tipo="duracion" data-valor="Menos de 1 año">Cursos Cortos</button>
+            <button class="chip" data-tipo="duracion" data-valor="1–2 años">1 a 2 años</button>
+            <button class="chip" data-tipo="duracion" data-valor="3–4 años">3 a 4 años</button>
+            <button class="chip" data-tipo="duracion" data-valor="5+ años">Más de 5 años</button>
+          </div>
+        </div>
+
+      </div>
+
+      <button id="btn-buscar" class="btn-buscar">
+        Mostrar Resultados
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+      </button>
+
+    </div>
+
+    <!-- ========================================
+         SECCIÓN RESULTADOS
+    ======================================== -->
+    <section id="resultados">
+      <div class="resultados-header">
+        <h2>Carreras Recomendadas</h2>
+        <div class="resultados-count" id="count-label"></div>
+      </div>
+      
+      <div id="cards-container" class="cards-grid">
+        <!-- Las cards se generan dinámicamente desde main.js -->
+      </div>
+    </section>
+
+  </main>
+
+
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

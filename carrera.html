@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalles de la Carrera — OrientaUy</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .carrera-container { max-width: 1000px; margin: 3rem auto; padding: 2rem; background: var(--surface); border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    .carrera-header { display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .carrera-img-box { width: 120px; height: 120px; flex-shrink: 0; background: white; padding: 10px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+    .carrera-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .carrera-title { font-family: 'Outfit', sans-serif; font-size: 2.5rem; color: var(--text); margin: 0 0 0.5rem 0; line-height: 1.2; }
+    .carrera-inst { font-size: 1.2rem; color: var(--text-light); font-weight: 500; }
+    
+    .carrera-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; }
+    @media (max-width: 768px) {
+      .carrera-header { flex-direction: column; text-align: center; }
+      .carrera-grid { grid-template-columns: 1fr; }
+    }
+    
+    .carrera-main h2 { font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-top: 2rem; margin-bottom: 1rem; color: var(--primary); }
+    .carrera-main p { font-size: 1.05rem; line-height: 1.7; color: var(--text); margin-bottom: 1rem; }
+    
+    .carrera-sidebar { background: #f8fafc; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); height: fit-content; }
+    .carrera-sidebar h3 { margin-top: 0; font-family: 'Outfit', sans-serif; font-size: 1.2rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--accent); display: inline-block; }
+    .meta-list { list-style: none; padding: 0; margin: 0; }
+    .meta-list li { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1.2rem; }
+    .meta-icon { font-size: 1.2rem; }
+    .meta-label { display: block; font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 0.2rem; }
+    .meta-value { font-weight: 500; color: var(--text); }
+    
+    .btn-volver { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-light); text-decoration: none; font-weight: 500; margin-bottom: 2rem; transition: color 0.2s; }
+    .btn-volver:hover { color: var(--primary); }
+    .btn-oficial { display: block; text-align: center; background: var(--primary); color: white; padding: 1rem; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; margin-top: 2rem; transition: background 0.2s; }
+    .btn-oficial:hover { background: #1e3a8a; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-container">
+      <!-- Usamos el texto de logo sin la imagen para simplificar o ponemos display none en error -->
+      <div class="logo-text">Orienta<span class="logo-uy">Uy</span></div>
+    </a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="test.html">Test Vocacional</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="carrera-content" style="display:none;">
+      <a href="index.html" class="btn-volver">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Volver a buscar
+      </a>
+      
+      <div class="carrera-container">
+        <div class="carrera-header">
+          <div class="carrera-img-box">
+            <img id="c-img" src="" alt="">
+          </div>
+          <div>
+            <div class="card-area" id="c-area" style="display:inline-block; margin-bottom: 0.5rem;">Área</div>
+            <h1 class="carrera-title" id="c-title">Nombre de la Carrera</h1>
+            <div class="carrera-inst" id="c-inst">Institución</div>
+          </div>
+        </div>
+
+        <div class="carrera-grid">
+          <div class="carrera-main">
+            <h2>¿De qué trata?</h2>
+            <p id="c-desc"></p>
+
+            <div id="perfil-section">
+              <h2 style="color: #059669;">¿Es para vos?</h2>
+              <p id="c-perfil" style="background: #ecfdf5; padding: 1rem; border-left: 4px solid #10b981; border-radius: 4px; font-weight: 500;"></p>
+            </div>
+
+            <div id="salida-section">
+              <h2>Salida Laboral</h2>
+              <p id="c-salida"></p>
+            </div>
+
+            <div id="materias-si-section">
+              <h2>Materias que predominan</h2>
+              <p id="c-materias-si"></p>
+            </div>
+
+            <div id="materias-no-section">
+              <h2>Lo que NO vas a ver (o muy poco)</h2>
+              <p id="c-materias-no"></p>
+            </div>
+            
+            <h2>Lugares donde se dicta</h2>
+            <div class="modal-tags" id="c-deptos" style="margin-top: 1rem;"></div>
+          </div>
+
+          <div class="carrera-sidebar">
+            <h3>Ficha Técnica</h3>
+            <ul class="meta-list">
+              <li>
+                <span class="meta-icon">⏳</span>
+                <div>
+                  <span class="meta-label">Duración</span>
+                  <span class="meta-value" id="c-duracion"></span>
+                </div>
+              </li>
+              <li>
+                <span class="meta-icon">📍</span>
+                <div>
+                  <span class="meta-label">Modalidad</span>
+                  <span class="meta-value" id="c-modalidad"></span>
+                </div>
+              </li>
+              <li>
+                <span class="meta-icon">💰</span>
+                <div>
+                  <span class="meta-label">Costo</span>
+                  <span class="meta-value" id="c-costo"></span>
+                </div>
+              </li>
+              <li>
+                <span class="meta-icon">💵</span>
+                <div>
+                  <span class="meta-label">Salario Estimado</span>
+                  <span class="meta-value" id="c-salario"></span>
+                </div>
+              </li>
+              <li>
+                <span class="meta-icon">📈</span>
+                <div>
+                  <span class="meta-label">Dificultad estimada</span>
+                  <span class="meta-value" id="c-dificultad"></span>
+                </div>
+              </li>
+            </ul>
+            
+            <a href="#" target="_blank" id="c-link" class="btn-oficial" style="display:none;">
+              Ver información oficial en la web
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="error-message" style="display:none; text-align:center; padding: 4rem;">
+      <h2>Carrera no encontrada</h2>
+      <p>Lo sentimos, no pudimos encontrar la información que buscás.</p>
+      <a href="index.html" class="btn-buscar" style="display:inline-flex; margin-top:2rem; text-decoration: none;">Volver al inicio</a>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    // Asignar IDs automáticamente para que coincida con main.js
+    carreras.forEach((c, index) => {
+      if(!c.id) c.id = 'carrera_' + index;
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      
+      const carrera = carreras.find(c => c.id === id);
+      
+      if (carrera) {
+        document.getElementById('carrera-content').style.display = 'block';
+        
+        document.getElementById('c-title').innerText = carrera.nombre;
+        document.getElementById('c-inst').innerText = carrera.institucion;
+        document.getElementById('c-area').innerText = carrera.area;
+        document.getElementById('c-desc').innerText = carrera.descripcion || "Información detallada sobre esta carrera estará disponible pronto.";
+        
+        document.getElementById('c-img').src = carrera.imagen_inst || "https://via.placeholder.com/150?text=" + carrera.institucion.split(' ')[0];
+        document.getElementById('c-img').alt = carrera.institucion;
+
+        if (carrera.salida_laboral) {
+          document.getElementById('c-salida').innerText = carrera.salida_laboral;
+        } else {
+          document.getElementById('salida-section').style.display = 'none';
+        }
+
+        if (carrera.perfil) {
+          document.getElementById('c-perfil').innerText = carrera.perfil;
+        } else {
+          document.getElementById('perfil-section').style.display = 'none';
+        }
+
+        if (carrera.materias_predominantes) {
+          document.getElementById('c-materias-si').innerText = carrera.materias_predominantes;
+        } else {
+          document.getElementById('materias-si-section').style.display = 'none';
+        }
+
+        if (carrera.materias_no_predominantes) {
+          document.getElementById('c-materias-no').innerText = carrera.materias_no_predominantes;
+        } else {
+          document.getElementById('materias-no-section').style.display = 'none';
+        }
+        
+        document.getElementById('c-duracion').innerText = carrera.duracion;
+        document.getElementById('c-modalidad').innerText = carrera.modalidad || "Presencial";
+        document.getElementById('c-costo').innerText = carrera.costo;
+        document.getElementById('c-dificultad').innerText = carrera.dificultad || "No especificada";
+        document.getElementById('c-salario').innerText = carrera.salario || "No especificado";
+        
+        const deptosContainer = document.getElementById('c-deptos');
+        carrera.departamentos.forEach(depto => {
+          const span = document.createElement('span');
+          span.className = 'depto-tag';
+          span.innerText = depto;
+          deptosContainer.appendChild(span);
+        });
+        
+        if (carrera.link) {
+          const link = document.getElementById('c-link');
+          link.href = carrera.link;
+          link.style.display = 'block';
+        }
+        
+      } else {
+        document.getElementById('error-message').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

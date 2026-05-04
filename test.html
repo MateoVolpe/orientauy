@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Vocacional — OrientaUy</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .test-container { max-width: 800px; margin: 3rem auto; background: var(--surface); padding: 3rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .test-header { text-align: center; margin-bottom: 3rem; }
+    .test-header h1 { font-family: 'Outfit', sans-serif; font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+    .test-header p { color: var(--text-light); font-size: 1.1rem; }
+    
+    .question-block { margin-bottom: 2.5rem; display: none; animation: fadeIn 0.5s ease-in-out; }
+    .question-block.active { display: block; }
+    .question-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text); }
+    
+    .option-btn { display: block; width: 100%; text-align: left; background: var(--surface); border: 2px solid var(--border); padding: 1.2rem; margin-bottom: 1rem; border-radius: 8px; font-size: 1.05rem; color: var(--text); cursor: pointer; transition: all 0.2s; }
+    .option-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    #test-results { display: none; text-align: center; }
+    #test-results h2 { font-family: 'Outfit', sans-serif; font-size: 2rem; color: var(--accent); margin-bottom: 2rem; }
+    
+    .progress-bar { height: 8px; background: var(--border); border-radius: 4px; margin-bottom: 2rem; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+    
+    /* Reutilizamos diseño de cards para los resultados */
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-container">
+      <div class="logo-text">Orienta<span class="logo-uy">Uy</span></div>
+    </a>
+    <nav>
+      <a href="index.html">Buscador</a>
+      <a href="test.html" style="color: var(--primary); font-weight: 600;">Test Vocacional</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="test-container">
+      
+      <div class="test-header" id="test-header">
+        <h1>Descubrí tu vocación</h1>
+        <p>Respondé estas preguntas rápidas para que podamos recomendarte carreras que encajen perfecto con tu perfil, gustos y habilidades.</p>
+      </div>
+
+      <div class="progress-bar" id="progress-bar-container">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div id="test-questions">
+        <!-- Pregunta 1 -->
+        <div class="question-block active" data-step="1">
+          <div class="question-title">1. Si tuvieras que resolver un problema en tu ciudad, ¿qué elegirías hacer?</div>
+          <button class="option-btn" data-boost="Tecnología">Desarrollar una aplicación móvil para mejorar el transporte público.</button>
+          <button class="option-btn" data-boost="Negocios,Comunicación">Liderar una campaña publicitaria para recaudar fondos para el hospital.</button>
+          <button class="option-btn" data-boost="Ciencias,Agro">Investigar por qué el agua del río local está contaminada y buscar soluciones biológicas.</button>
+          <button class="option-btn" data-boost="Salud,Educación">Organizar talleres de apoyo psicológico y educativo para jóvenes de bajos recursos.</button>
+          <button class="option-btn" data-boost="Derecho">Redactar una nueva ley local para proteger los derechos de los trabajadores.</button>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="question-block" data-step="2">
+          <div class="question-title">2. ¿Qué tipo de herramientas te ves usando la mayor parte del día?</div>
+          <button class="option-btn" data-boost="Negocios">Planillas de cálculo (Excel), gráficos financieros y software de gestión.</button>
+          <button class="option-btn" data-boost="Arte y diseño,Comunicación">Programas de diseño (Photoshop/Illustrator), cámaras de video o libretas de dibujo.</button>
+          <button class="option-btn" data-boost="Derecho">Libros de leyes, expedientes jurídicos y redacción de documentos formales.</button>
+          <button class="option-btn" data-boost="Ciencias,Agro">Microscopios, tubos de ensayo, drones agrícolas o herramientas de trabajo de campo.</button>
+          <button class="option-btn" data-boost="Tecnología">Código de programación, terminales de servidores y bases de datos complejas.</button>
+        </div>
+
+        <!-- Pregunta 3 -->
+        <div class="question-block" data-step="3">
+          <div class="question-title">3. Cuando trabajás en un proyecto grupal, ¿qué rol solés tomar de forma natural?</div>
+          <button class="option-btn" data-boost="Negocios,Derecho">El organizador: reparto las tareas, marco los tiempos y tomo las decisiones difíciles.</button>
+          <button class="option-btn" data-boost="Arte y diseño,Comunicación">El creativo: aporto las ideas innovadoras y me encargo de que la presentación visual quede excelente.</button>
+          <button class="option-btn" data-boost="Tecnología,Ciencias">El especialista: me concentro a fondo en resolver la parte técnica o los cálculos más difíciles sin distraerme.</button>
+          <button class="option-btn" data-boost="Educación,Salud">El mediador: me aseguro de que todos estén cómodos, ayudo a los que se trancan y evito peleas.</button>
+        </div>
+
+        <!-- Pregunta 4 -->
+        <div class="question-block" data-step="4">
+          <div class="question-title">4. ¿Sobre qué tema podrías leer un artículo muy largo sin aburrirte?</div>
+          <button class="option-btn" data-boost="Tecnología">Los últimos avances en Inteligencia Artificial, ciberseguridad o robótica.</button>
+          <button class="option-btn" data-boost="Negocios">Cómo funciona la economía mundial, las criptomonedas y las inversiones de empresas.</button>
+          <button class="option-btn" data-boost="Salud,Ciencias">Descubrimientos médicos, cómo funciona el cerebro humano o avances en genética.</button>
+          <button class="option-btn" data-boost="Derecho">Casos criminales famosos, historia de la política o crímenes sin resolver.</button>
+          <button class="option-btn" data-boost="Agro">Cómo mejorar el medio ambiente, energías renovables y agricultura sustentable.</button>
+        </div>
+      </div>
+
+      <div id="test-results">
+        <h2>Tus Carreras Ideales</h2>
+        <p style="color: var(--text-light); margin-bottom: 2rem;">Basado en tus respuestas, estas son nuestras mejores recomendaciones para vos.</p>
+        
+        <div class="cards-grid" id="results-grid" style="text-align: left;">
+          <!-- Aquí van las tarjetas de resultados -->
+        </div>
+        
+        <a href="test.html" class="btn-buscar" style="display:inline-block; margin-top: 3rem; text-decoration: none; padding: 1rem 2rem; border-radius: 8px;">Volver a hacer el test</a>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/test.js"></script>
+</body>
+</html>

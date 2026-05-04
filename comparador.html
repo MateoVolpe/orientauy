@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador de Carreras — OrientaUy</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .comparador-container { max-width: 1200px; margin: 3rem auto; background: var(--surface); padding: 3rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow-x: auto; }
+    h1 { font-family: 'Outfit', sans-serif; font-size: 2.5rem; color: var(--primary); text-align: center; margin-bottom: 2rem; }
+    
+    .compare-table { width: 100%; border-collapse: collapse; min-width: 800px; }
+    .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 1.5rem; vertical-align: top; }
+    .compare-table th { background: #f8fafc; font-weight: 600; color: var(--text-light); text-align: left; width: 15%; }
+    .compare-table td { width: 28%; }
+    
+    .comp-img { width: 80px; height: 80px; object-fit: contain; margin-bottom: 1rem; border-radius: 8px; border: 1px solid var(--border); padding: 5px; }
+    .comp-title { font-family: 'Outfit', sans-serif; font-size: 1.4rem; color: var(--text); margin: 0 0 0.5rem 0; }
+    .comp-inst { color: var(--text-light); font-weight: 500; margin-bottom: 1rem; font-size: 0.95rem; }
+    
+    .comp-tag { display: inline-block; background: var(--bg); color: var(--primary); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.5rem; }
+    
+    .remove-btn { color: #ef4444; background: none; border: none; cursor: pointer; font-size: 0.9rem; font-weight: 600; margin-top: 1rem; padding: 0; text-decoration: underline; }
+    
+    .empty-state { text-align: center; padding: 4rem; color: var(--text-light); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-container">
+      <div class="logo-text">Orienta<span class="logo-uy">Uy</span></div>
+    </a>
+    <nav>
+      <a href="index.html">Buscador</a>
+      <a href="test.html">Test Vocacional</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="comparador-container" id="comparador-content">
+      <h1>Comparador de Carreras</h1>
+      <div id="table-wrapper"></div>
+      
+      <div style="text-align: center; margin-top: 3rem;">
+        <a href="index.html" class="btn-buscar" style="display:inline-block; text-decoration: none;">Añadir más carreras</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/comparador.js"></script>
+</body>
+</html>
